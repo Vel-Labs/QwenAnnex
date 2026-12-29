@@ -1,56 +1,52 @@
 # Qwen Annex
 
-**When should a model trust a skill it’s learned, and when should it take over?**
+**When should a model trust a learned skill, and when should it take over?**
 
-We ran the same game twice. For 500 ticks, every key and every recorded game state matched. Then a tiny steering controller and Qwen 4 looked at the same scene and disagreed.
+[Watch the project on Velcrafting](https://velcrafting-portfolio.velcrafting.chatgpt.site/qwenannex) · [Methodology](docs/methodology.md) · [Research log](docs/journey.md) · [Agent review](#for-agents)
 
-| At tick 501 | What happened next |
+We attached a small computer to Qwen 3.8 and showed it could resume a program after Qwen processed an image. With Qwen 4, we wanted to know when to switch control in a running game.
+
+## One decision, two outcomes
+
+We replayed a successful Freedoom run and gave Qwen four chances to steer. It agreed with our small visual controller three times. For 500 ticks, every key and recorded game state matched. Then they saw this scene.
+
+[![At tick 501 the specialist chose left and later reached the exit on tick 645. Qwen 4 chose forward and the player died on tick 804.](docs/decision.png)](docs/methodology.md#reconstruct-tick-501)
+
+The controller finished **3 of 36** runs from one save. We tried handoffs only on those three winners. None finished with Qwen intervening. That selection gave Qwen no chance to rescue a losing run.
+
+**We chose when Qwen got a say. Could the model learn that decision for itself?**
+
+## From steering to memory
+
+We call the full model the **head**. The **gut** would be a small controller trained on the outcomes of the head’s own decisions. The steering experiment used a teacher and fixed handoffs. Learning when to intervene is still open.
+
+[Daniel Woods’s High-Mode Spectral Writes](https://github.com/danveloper/high-mode-spectral-writes) asks where to write a memory. We want to know whether activity in those same directions can predict **when to use it**.
+
+If Alex climbs every Tuesday, flag a conflicting appointment. If Alex cancels once, let it through. Next Tuesday, flag it again. [Synapse](docs/synapse.md) proposes testing that judgment before asking whether a dense model can learn to skip unnecessary work.
+
+| Explore | Start here |
 |---|---|
-| The controller turned **left**. | The player reached the exit on tick 645. |
-| Qwen 4 chose **forward**. | The player died on tick 804. |
-
-We picked a run we already knew the controller could finish. The controller finished only **3 of 36** sampled runs from that save. What caught our attention was that we could pinpoint the exact moment the two paths split. **Could the model have known which move to trust before seeing the outcome?**
-
-[Inspect the decision](docs/journey.md#who-gets-the-next-turn) · [See the screenshot](evidence/steering/hybrid-seed20/steer-501.png) · [Read Qwen’s prompt](evidence/steering/hybrid-seed20/steer-501-request.json)
-
-## How we got here
-
-We started by attaching a small computer to Qwen 3.8. Could it pause a program, let Qwen look at an image, and resume where it left off? It could. We carried that work into Qwen 4 and used Freedoom to give each choice a visible consequence.
-
-![A closed door, the Use and Wait actions, and the player crossing on tick 43](evidence/crossing/crossing.png)
-
-In the game above, a CPU ran the world. Qwen chose **Use → Wait → Walk**. Take away Use and the door stays shut. A whole level was harder. In one attempt Qwen chose Forward 38 times in a row. That’s why we tried giving a small specialist the controls.
-
-[Follow the experiments](docs/journey.md) · [Watch the crossing](evidence/crossing/crossing.gif) · [See how we later rendered one frame in neural layers](docs/journey.md#one-frame-the-long-way)
-
-## Head brain, gut brain
-
-The **head** is the full model. The **gut** is our idea for a small controller that learns from the model’s own experience. It might learn when to use a familiar skill, when to make an exception, and when to ask the full model to work through a problem.
-
-Our steering specialist learned from a teacher. We programmed the handoffs. **Learning the handoff itself is the next experiment.**
-
-[Dan Woods’s High-Mode Spectral Writes](https://github.com/danveloper/high-mode-spectral-writes) gave us a way to ask that question inside a model. If you find directions in a model that help you write a memory, could activity along those same directions tell you **when to use it**?
-
-Imagine a model that remembers Alex climbs on Tuesdays. It should catch a scheduling conflict, let it go the week Alex cancels, and catch it again the following Tuesday. Our proposed study, **Synapse**, would test that judgment first. Eventually we want a dense model to teach its own controller how much computation each decision needs, without retraining the whole model.
-
-[What each project has shown](docs/memory.md) · [The proposed test](docs/synapse.md) · [Two questions about spectral writes](research/spectral/README.md)
-
-## Check the records
-
-Run `python3 verify.py` from the repository root with Python 3.9 or later. It compares archived records offline. No weights or GPU are needed. [Source guide and limits of the check](source/README.md)
+| What happened at each handoff? | [Three paired runs](docs/methodology.md#paired-results) · [Controller code](source/steering/head_live.py#L21-L43) |
+| What did we actually demonstrate? | [Seven memory questions](docs/memory.md) · [Evidence guide](source/README.md) |
+| What could disprove the connection? | [Two tests of spectral writes](research/spectral/README.md) · [Study design](docs/synapse.md#the-first-experiment) |
 
 ## For agents
 
-Copy this into a coding agent with the repository open.
+Run `python3 verify.py --json` with Python 3.9+ from the repository root. It checks archived records offline. No weights or GPU required.
+
+<details>
+<summary><strong>Copy a review prompt</strong></summary>
 
 ```text
-Review Qwen Annex from the repository root. Read README.md, docs/journey.md,
-docs/memory.md, docs/synapse.md and research/spectral/README.md.
-Run python3 verify.py offline. Report any checks you could not run.
-Using the two seed 20 journals, explain who chose the move at tick 501,
-what each controller knew, and why these runs cannot establish a win rate
-for learned handoffs. Cite files. Separate observations, interpretations
-and proposed experiments. Then suggest one controlled test of whether
-the directions used to write a memory predict when to apply it.
-Keep the checkout unchanged. No model downloads or network access.
+Read docs/methodology.md and run python3 verify.py --json offline.
+Trace the first disagreement in each pair back to both journals and the
+handoff code. Explain selection bias and what the verifier cannot establish.
+Compare docs/synapse.md with research/spectral/README.md. Distinguish
+where a memory can be written from when the edit should affect a decision.
+Return a short evidence table with file citations, the strongest alternative
+explanation, and one test that could falsify the proposed connection.
+Keep observed results separate from proposals. Report any failed checks.
+Do not change files, use the network, or download models.
 ```
+
+</details>

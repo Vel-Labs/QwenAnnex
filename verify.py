@@ -1,5 +1,8 @@
 """Check the archived observations with Python 3.9+. No inference or network."""
+import argparse
+import contextlib
 import hashlib
+import io
 import json
 from pathlib import Path
 
@@ -69,11 +72,58 @@ def crossing():
     print("Transfer Second door crossed on tick 45. Qwen also chose USE at the open door.")
 
 
+def journal(folder, length):
+    path = E / folder / "turns.jsonl"
+    rows = [json.loads(line) for line in path.read_text().splitlines()]
+    check(len(rows) == length, folder + " length")
+    for i, row in enumerate(rows, 1):
+        check(row["turn"] == i, folder + " tick order")
+        check(set(row["sha256"]) == {"ram", "state", "frame", "console", "disk"}, "state hashes")
+        if i > 1:
+            check(rows[i-2]["sha256"]["frame"] == row["before"], f"{folder} frame at {i}")
+    return rows
+
+
+def compare_pair(seed, base, hybrid, alone, mixed):
+    a = journal(base, alone["matched_ticks"])
+    b = journal(hybrid, mixed["matched_ticks"])
+    # The first visual-only recording predates the explicit source and sampled fields.
+    check(all(r.get("source", "trained visual head") == "trained visual head" and
+              r.get("sampled", r["key"]) == r["key"] for r in a), "specialist controls")
+    thresholds = iter([49, 201, 351, 501])
+    threshold = next(thresholds)
+    gates = []
+    for r in b:
+        due = threshold is not None and r["turn"] >= threshold and r["sampled"] in ("a", "d")
+        if due:
+            check(r["source"] == "native Qwen 4 screenshot" and r["key"] in ("a", "d", "w"), "handoff")
+            gates.append((r["turn"], r["sampled"], r["key"]))
+            threshold = next(thresholds, None)
+        else:
+            check(r["source"] == "trained visual head" and r["key"] == r["sampled"], "unexpected override")
+    check(len(gates) == 4, "handoff count")
+    first = next((x["turn"] for x, y in zip(a, b) if x["key"] != y["key"]), None)
+    check(first == {20: 501, 23: 202, 27: 49}[seed], "first different action")
+    for x, y in zip(a[:first-1], b[:first-1]):
+        check(x["before"] == y["before"] and x["sha256"] == y["sha256"], "different prefix")
+    x, y = a[first-1], b[first-1]
+    check(x["before"] == y["before"] and x["scores"] == y["scores"], "different decision inputs")
+    check(x["key"] == y["sampled"] and x["sha256"] != y["sha256"], "first override")
+    check(first == next(t for t, sampled, accepted in gates if sampled != accepted), "wrong gate")
+    names = {"w": "forward", "a": "left", "d": "right"}
+    return dict(seed=seed, matched_prefix=first-1, first_difference=first,
+                specialist=names[x["key"]], qwen=names[y["key"]],
+                specialist_exit=alone["first_intermission"], hybrid_exit=mixed["first_intermission"],
+                hybrid_first_death=mixed["first_death"], handoff_ticks=[t for t, _, _ in gates],
+                agreements=sum(u == v for _, u, v in gates))
+
+
 def steering():
     screen = read("steering/sampling-audit")
     check([r["seed"] for r in screen] == list(range(36)), "seed list")
     wins = {r["seed"]: r["first_intermission"] for r in screen if r["first_intermission"] is not None}
     check(wins == {20: 645, 23: 693, 27: 736}, "sampled finishes")
+    pairs = []
     for seed, finish in wins.items():
         base = f"steering/visual-seed{seed}/"
         hybrid = f"steering/hybrid-seed{seed}/"
@@ -84,30 +134,18 @@ def steering():
         alone, mixed = read(base + "oracle"), read(hybrid + "oracle")
         check(alone["first_intermission"] == alone["matched_ticks"] == finish, "finish")
         check(mixed["first_intermission"] is None and mixed["matched_ticks"] == 1150, "handoff")
+        pairs.append(compare_pair(seed, base, hybrid, alone, mixed))
     check(read("steering/frozen-seed20/run")["frozen_frame"] is True and
           read("steering/frozen-seed20/oracle")["first_intermission"] is None, "frozen control")
 
-    def journal(mode):
-        path = E / "steering" / (mode + "-seed20") / "turns.jsonl"
-        rows = [json.loads(line) for line in path.read_text().splitlines()]
-        check(all(row["turn"] == i for i, row in enumerate(rows, 1)), "tick order")
-        return rows
-
-    a, b = journal("visual"), journal("hybrid")
-    check(len(a) == 645 and len(b) == 1150, "journal lengths")
-    for i in range(500):
-        for key in ("before", "key", "sha256"):
-            check(a[i][key] == b[i][key], f"mismatch at tick {i+1} in {key}")
-        check(len(a[i]["sha256"]) == 5, "state hashes")
-    gates = [(r["turn"], r["sampled"], r["key"]) for r in b if r["source"] == "native Qwen 4 screenshot"]
-    check(gates == [(49, "d", "d"), (204, "d", "d"), (353, "d", "d"), (501, "a", "w")], "handoffs")
-    check(a[500]["before"] == b[500]["before"] == a[499]["sha256"]["frame"], "scene at 501")
-    check(a[500]["key"] == "a" and a[500]["scores"] == b[500]["scores"], "specialist at 501")
     reply = read("steering/hybrid-seed20/steer-501-response")["choices"][0]["message"]
-    check(reply["content"] == "FORWARD", "Qwen at 501")
-    check(read("steering/hybrid-seed20/oracle")["first_death"] == 804, "death")
+    check(reply["content"] == pairs[0]["qwen"].upper() == "FORWARD", "Qwen at 501")
+    check(pairs[0]["specialist"] == "left" and pairs[0]["hybrid_first_death"] == 804, "seed 20")
     print("Steering 3/36 finishes. No finishes with handoffs on the three selected seeds.")
-    print("Seed 20  First 500 keys and states agree. LEFT vs FORWARD at 501. Exit 645 vs death 804.")
+    for row in pairs:
+        print("Seed {seed}  First difference at {first_difference}, {specialist} vs {qwen}. "
+              "Exit {specialist_exit} vs first death {hybrid_first_death}.".format(**row))
+    return dict(screened=len(screen), finished=len(wins), selection="specialist winners only", pairs=pairs)
 
 
 def assisted():
@@ -151,12 +189,30 @@ def door_frame():
     print("Frame    Full LCD and 32 x 24 sample match the earlier run. Second USE moved 0 units.")
 
 
-if __name__ == "__main__":
-    for line in (ROOT / "SHA256SUMS").read_text().splitlines():
+def verify():
+    manifest = (ROOT / "SHA256SUMS").read_text().splitlines()
+    paths = set()
+    for line in manifest:
         digest, name = line.split("  ", 1)
+        check(name not in paths and name.startswith("evidence/") and ".." not in Path(name).parts, name)
+        paths.add(name)
         check(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == digest, name)
+    check(paths == {p.relative_to(ROOT).as_posix() for p in E.rglob("*")
+                    if p.is_file() and not p.name.startswith(".")}, "evidence manifest coverage")
     guest()
     crossing()
     assisted()
-    steering()
+    results = steering()
     door_frame()
+    return dict(status="passed", scope="archive consistency only", evidence_files=len(paths), steering=results)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="print a machine-readable archive report")
+    if parser.parse_args().json:
+        with contextlib.redirect_stdout(io.StringIO()):
+            report = verify()
+        print(json.dumps(report, indent=2))
+    else:
+        verify()

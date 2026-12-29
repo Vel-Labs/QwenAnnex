@@ -44,6 +44,8 @@ The earlier navigator run and the later assisted verification run agree on all 7
 
 ## Who gets the next turn?
 
+[Methodology and all three paired results](methodology.md) · [Verify the first disagreement](methodology.md#reconstruct-tick-501)
+
 In a separate experiment we trained a small steering controller on demonstrations from a teacher that knew the map and an earlier route. During play it saw only the current 32 × 24 screen and its own last accepted key, with a recurrent state to carry history. It used 32 frozen channels from Qwen 4’s first visual projection and 172,887 trainable parameters. It skipped the rest of the vision stack and the language decoder.
 
 We tried [36 random seeds](../evidence/steering/sampling-audit.json) from one save on the familiar level, cycling three sampling temperatures. Three reached the exit. We repeated those three successes in the packaged game, then tried each again with a twist.

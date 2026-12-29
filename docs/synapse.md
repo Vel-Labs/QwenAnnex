@@ -34,6 +34,8 @@ We could start with the directions Woods calls Recall. Before the first edited l
 3. **Predict before acting.** Train a small controller using only signals available before the first edited layer. At the same layer, compare the fitted Recall directions against random directions of the same size and ordinary model activations. Use a basis fitted without the held-out cases. Keep the controller budget fixed.
 4. **Try to break it.** Hold out people, language and exception types from controller training. Give the writer the relevant schedules. Compare against always on, always off and a calendar lookup. Count missed conflicts, invented conflicts and stale advice after corrections.
 
+**What would count as evidence?** On held-out schedules, compare the share of correct final decisions for each controller. Report the usual week, exception week and following week separately. Keep each person’s cases together when estimating uncertainty. A controller that beats always-on edits but ties random directions would support selective use while leaving the specific value of Recall directions unproven.
+
 If a simple lookup wins, keep it. The research question is whether the controller can learn the distinction and transfer it to a new setting, such as respecting a developer’s usual library preference while honoring an older project’s dependency rules.
 
 [Technical note, archive calculations and CPU checks](../research/spectral/README.md)
