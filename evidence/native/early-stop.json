@@ -1,0 +1,40 @@
+{
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b",
+  "reason": "model DONE",
+  "native_ticks": 0,
+  "elapsed_s": 15.464024457964115,
+  "server_ready_s": 10.09985850006342,
+  "decision_limit": 85,
+  "tick_limit": 1200,
+  "verified_ticks": 1,
+  "raw_native_keys": {},
+  "native_keypresses": 0,
+  "first_intermission": null,
+  "native_final_state": 0,
+  "handback_key": "d",
+  "model_returned_control": true,
+  "decisions": 1,
+  "actions": {
+    "DONE": 1
+  },
+  "unique_decision_frames": 1,
+  "decision_median_s": 15.452725124894641,
+  "decision_total_s": 15.452725124894641,
+  "guest_total_s": 0,
+  "guest_median_ms": null,
+  "recognition_controls": [
+    {
+      "label": "A",
+      "answer": "DONE",
+      "seconds": 4.842517749988474
+    },
+    {
+      "label": "B",
+      "answer": "DONE",
+      "seconds": 4.093064832966775
+    }
+  ],
+  "forward_ticks_under_one_map_unit": 0,
+  "nearest_exit_map_units": 1218.0799550683153,
+  "starting_exit_distance": 1218.0799550683153
+}

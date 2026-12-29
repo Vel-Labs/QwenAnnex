@@ -1,0 +1,187 @@
+[
+  {
+    "pc": "0x719c8",
+    "word": "0x8067",
+    "instruction": "JALR",
+    "tokens": [
+      "J(51586)"
+    ]
+  },
+  {
+    "pc": "0x72608",
+    "word": "0xa3dd00ef",
+    "instruction": "JAL",
+    "tokens": [
+      "J(3089)"
+    ]
+  },
+  {
+    "pc": "0x43044",
+    "word": "0xf6010113",
+    "instruction": "ADDI",
+    "tokens": [
+      "V(32048)",
+      "F1(0)"
+    ]
+  },
+  {
+    "pc": "0x43048",
+    "word": "0x8112e23",
+    "instruction": "SW",
+    "tokens": [
+      "ST1"
+    ]
+  },
+  {
+    "pc": "0x4304c",
+    "word": "0x8812c23",
+    "instruction": "SW",
+    "tokens": [
+      "ST1"
+    ]
+  },
+  {
+    "pc": "0x43050",
+    "word": "0x8912a23",
+    "instruction": "SW",
+    "tokens": [
+      "ST1"
+    ]
+  },
+  {
+    "pc": "0x43054",
+    "word": "0x9212823",
+    "instruction": "SW",
+    "tokens": [
+      "ST1"
+    ]
+  },
+  {
+    "pc": "0x43058",
+    "word": "0x9312623",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x4305c",
+    "word": "0x9412423",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43060",
+    "word": "0x9512223",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43064",
+    "word": "0x9612023",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43068",
+    "word": "0x7712e23",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x4306c",
+    "word": "0x7812c23",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43070",
+    "word": "0x7912a23",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43074",
+    "word": "0x7a12823",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x43078",
+    "word": "0x7b12623",
+    "instruction": "SW",
+    "tokens": [
+      "ST0"
+    ]
+  },
+  {
+    "pc": "0x4307c",
+    "word": "0x9b7",
+    "instruction": "LUI",
+    "tokens": [
+      "F0(0)"
+    ]
+  },
+  {
+    "pc": "0x43080",
+    "word": "0x57498993",
+    "instruction": "ADDI",
+    "tokens": [
+      "F0(1396)"
+    ]
+  },
+  {
+    "pc": "0x43084",
+    "word": "0x537",
+    "instruction": "LUI",
+    "tokens": [
+      "F0(0)"
+    ]
+  },
+  {
+    "pc": "0x43088",
+    "word": "0x96018913",
+    "instruction": "ADDI",
+    "tokens": [
+      "F0(2000)"
+    ]
+  },
+  {
+    "pc": "0x4308c",
+    "word": "0x5b7",
+    "instruction": "LUI",
+    "tokens": [
+      "F0(0)"
+    ]
+  },
+  {
+    "pc": "0x43090",
+    "word": "0x5b852303",
+    "instruction": "LW",
+    "tokens": [
+      "F0(0)"
+    ]
+  },
+  {
+    "pc": "0x43094",
+    "word": "0x89a683",
+    "instruction": "LW",
+    "tokens": [
+      "F0(32767)"
+    ]
+  }
+]

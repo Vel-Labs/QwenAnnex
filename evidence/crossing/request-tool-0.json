@@ -1,0 +1,69 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "You are the player. Use the game controls to open the closed door if needed, stand still while it opens, and then walk through the passage. If the passage is already open, walk through. Pick your next control based on the current screen and completed actions. Call a single tool directly, without commentary. After waiting for a door to lift, the far wall or dark room may still fill your view. Try walking to test the passage before touching the handle again."
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "screen-0.png"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Current screen. Take one action."
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "press_use",
+        "description": "Press the handle once when the door is closed. Toggle action; pressing again while it rises may close it.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "wait_for_door",
+        "description": "Keep the player still for 32 game ticks while an activated door rises.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "walk_forward",
+        "description": "Hold the forward key for 16 game ticks to pass through a clear opening.",
+        "parameters": {
+          "type": "object",
+          "properties": {},
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "required",
+  "parallel_tool_calls": false,
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 256,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

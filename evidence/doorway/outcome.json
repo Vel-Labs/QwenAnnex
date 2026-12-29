@@ -1,0 +1,20 @@
+{
+  "choice": "USE",
+  "guest_key": "e",
+  "before": {
+    "x": 2256.0,
+    "y": 280.0,
+    "crossed": false
+  },
+  "after": {
+    "x": 2256.0,
+    "y": 280.0,
+    "crossed": false
+  },
+  "crossed_this_tick": false,
+  "second_tokens": 119545,
+  "second_seconds": 1068.920750417048,
+  "second_disk_reads": 49,
+  "full_second_reference_tokens": 2817858,
+  "second_ram_sha256": "c2a3ee57b625e2028495ecec36904cab4cd61f140f2222ec03eb621c62b2529c"
+}

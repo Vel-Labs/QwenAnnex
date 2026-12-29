@@ -1,0 +1,25 @@
+{
+  "load_seconds": 11.638051958056167,
+  "guest_sha256": "a4ba3ca12e2b02a5f2622bc52d50f62c8f1261214c8cf87c25ecf0116801da28",
+  "025": {
+    "snapshot": "79e9145f5b757c2704c25c982cdcc68e604173dccaa76149bd8933cac01c3a22",
+    "tokens": 24,
+    "instructions_in_reference": 23,
+    "seconds": 54.91192574996967,
+    "archived_decode_seconds": 37.73951662500622
+  },
+  "020": {
+    "snapshot": "4885edb63913c73b4753595d9c4dc0c86c7908d20ed98711888bae156dc0b466",
+    "tokens": 24,
+    "instructions_in_reference": 23,
+    "seconds": 55.13735312502831,
+    "archived_decode_seconds": 97.37394129199674
+  },
+  "disk": {
+    "tokens": 9,
+    "reads": 1,
+    "byte": 78,
+    "decode_and_device_seconds": 17.045875542098656,
+    "session_and_execution_seconds": 18.025550665915944
+  }
+}

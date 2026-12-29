@@ -1,0 +1,8 @@
+{
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b",
+  "mode": "hybrid-steering",
+  "seed": 23,
+  "temperature": 1.1,
+  "head_sha256": "bfed84544c6ac5e387fbb5f315200c687896a13a60571f4b9877f7bdb2351fc0",
+  "load_s": 0.1873844579095021
+}

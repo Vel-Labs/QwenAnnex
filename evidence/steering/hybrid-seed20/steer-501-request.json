@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "steer-501.png"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Steer this first-person player toward the level exit. Inspect the currently visible passage. Pick the direction to take now: LEFT turns left, RIGHT turns right, FORWARD moves ahead. Return one direction."
+        }
+      ]
+    }
+  ],
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 8,
+  "grammar": "root ::= \"LEFT\" | \"RIGHT\" | \"FORWARD\"",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

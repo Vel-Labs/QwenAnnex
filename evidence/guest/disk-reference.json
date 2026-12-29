@@ -1,0 +1,52 @@
+{
+  "source": "_start:\nsw a1, 0(a2)\necall\nlw a0, 20(a2)\nandi a0, a0, 255\necall\naddi a0, zero, 259\necall\n",
+  "records": [
+    {
+      "pc": "0x40000",
+      "tokens": [
+        "ST0"
+      ]
+    },
+    {
+      "pc": "0x40004",
+      "tokens": [
+        "BYTE(258)"
+      ]
+    },
+    {
+      "pc": "0x40008",
+      "tokens": [
+        "V(20302)",
+        "V(684)",
+        "F2(1)"
+      ]
+    },
+    {
+      "pc": "0x4000c",
+      "tokens": [
+        "F0(78)"
+      ]
+    },
+    {
+      "pc": "0x40010",
+      "tokens": [
+        "BYTE(78)"
+      ]
+    },
+    {
+      "pc": "0x40014",
+      "tokens": [
+        "F0(259)"
+      ]
+    },
+    {
+      "pc": "0x40018",
+      "tokens": [
+        "BYTE(259)"
+      ]
+    }
+  ],
+  "output": [
+    78
+  ]
+}

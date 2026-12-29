@@ -1,0 +1,13 @@
+{
+  "tokens": 2759852,
+  "guest_seconds_including_checkpoints": 34701.97814729181,
+  "reads": 1189,
+  "lcd_sha256": "5cbb45dcc67cd63fe81624c29c25228bbdba2dfca9179f779c5a74fc8185e601",
+  "ram_sha256": "b0e5ae0482436f0b7abf4dbf547bddc6a7ff050e133011b440ef073d12dd4479",
+  "compact_sha256": "5e02a67b5d2210a11993e75aae908f559386eb20b8aec9bd4e3cb58a40ffb830",
+  "position": {
+    "x": 2256.0,
+    "y": 280.0,
+    "crossed": false
+  }
+}

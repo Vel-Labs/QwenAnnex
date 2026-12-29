@@ -1,0 +1,31 @@
+{
+  "first_intermission": 722,
+  "stop_reason": "visual intermission",
+  "manual_key": "d",
+  "verified_ticks": 723,
+  "release_saved_nav_tick": [
+    7
+  ],
+  "key_counts": {
+    "d": 164,
+    "e": 12,
+    "w": 375,
+    "a": 168,
+    ".": 3
+  },
+  "median_control_guest_update_ms": 47.49995900783688,
+  "launch_to_handback_seconds": 90.64087779191323,
+  "visual_checks": [
+    {
+      "turn": 0,
+      "squared_distance": 1.4566164016723633
+    },
+    {
+      "turn": 722,
+      "squared_distance": 0.0
+    }
+  ],
+  "final_assisted_keys": "aae.aaa.e.",
+  "without_final_use_gamestate": 0,
+  "release_zip_sha256": "406963ea6a156474d87900f2ff546ddc7db055f9d30a69524deb734eb8abebe0"
+}

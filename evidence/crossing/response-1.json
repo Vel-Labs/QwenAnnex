@@ -1,0 +1,46 @@
+{
+  "choices": [
+    {
+      "finish_reason": "tool_calls",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "type": "function",
+            "function": {
+              "name": "wait_for_door",
+              "arguments": "{}"
+            },
+            "id": "8bYcrAFPs8cwFBOUxmVyksFn6Od0dsOb"
+          }
+        ]
+      }
+    }
+  ],
+  "created": 1796389458,
+  "model": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+  "system_fingerprint": "b12977-1579b0254",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 481,
+    "total_tokens": 497,
+    "prompt_tokens_details": {
+      "cached_tokens": 375
+    }
+  },
+  "id": "chatcmpl-YpF03UqFKJaDfG3WdUWrnVYhP1f50U8n",
+  "timings": {
+    "cache_n": 375,
+    "prompt_n": 106,
+    "prompt_ms": 20610.123,
+    "prompt_per_token_ms": 194.43512264150942,
+    "prompt_per_second": 5.143103706853181,
+    "predicted_n": 16,
+    "predicted_ms": 1370.389,
+    "predicted_per_token_ms": 91.35926666666666,
+    "predicted_per_second": 10.945797142271283
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "after-use.png"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Your goal is to walk through this doorway. Your previous key was USE. Look at the current screen and choose one next key for a single game tick: FORWARD, WAIT, USE, LEFT, or RIGHT."
+        }
+      ]
+    }
+  ],
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 6,
+  "grammar": "root ::= \"FORWARD\" | \"WAIT\" | \"USE\" | \"LEFT\" | \"RIGHT\"",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

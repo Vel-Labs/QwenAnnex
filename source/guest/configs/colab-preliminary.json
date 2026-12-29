@@ -1,0 +1,37 @@
+{
+  "schema": "colab-door-proposal/v1",
+  "status": "preliminary",
+  "runtime": {
+    "target_accelerator": "G4",
+    "allocation_verified": false,
+    "reference_compute_units_per_hour": 10.05,
+    "live_compute_units_per_hour": null
+  },
+  "first_live_stage": {
+    "goal": "Verify a current compiled checkpoint with an integer check and one emitted framebuffer",
+    "proposed_preflight_hours": 0.5,
+    "proposed_first_frame_hours": 1.5,
+    "render_backend": "QwenOS via BF16 RV32 layers in a packed Qwen multimodal checkpoint",
+    "engine_revision": "0cdc78eb66cdddacc43112d5f79c258c4a5440b7",
+    "qwenos_revision": "202466a15d7048456b90377389521471ef70d455",
+    "qwenputer_revision": "0cab57038a8b218dabe481f994174c3437405e3d",
+    "guest_frame_reference_verified_on_cpu": true,
+    "compiled_guest_bf16_prefix_and_disk_io_verified_on_mac": true,
+    "pinned_vision_feature_parity_verified_on_mac": true,
+    "full_checkpoint_structure_verified_on_mac": true,
+    "full_checkpoint_image_prefill_and_guest_resume_verified_on_mac": true,
+    "reference_guest_tokens_to_first_frame": 3357102,
+    "compiled_checkpoint_revision": "sha256:c1822db7fc71c61e787a4f80e8a02be459476bef569ba1bfa24c08e7b5269f6a",
+    "native_to_guest_state_mapping_verified": false
+  },
+  "two_instance_door_stage": {
+    "fixture_reference": "native-door.json",
+    "local_actor_checkpoint": "Qwen/Qwen3.8-27B",
+    "local_actor_revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "local_actor_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab",
+    "actor_inputs": ["frame_png", "objective", "actions", "history"],
+    "actor_output": "one legal action",
+    "scheduling": "paused fixed-tic loop",
+    "proposed_hours": 5
+  }
+}

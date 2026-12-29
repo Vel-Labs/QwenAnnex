@@ -1,0 +1,10 @@
+{
+  "matched_ticks": 645,
+  "first_intermission": 645,
+  "first_death": null,
+  "final_gamestate": 1,
+  "max_displacement": 1580.5,
+  "travelled": 4155.6,
+  "omitted_use_tick": 644,
+  "without_final_use_state_at_finish": 0
+}

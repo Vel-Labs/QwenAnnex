@@ -1,0 +1,20 @@
+{
+  "language_and_vision_source": "unsloth/Qwen4-35B-A3B-GGUF",
+  "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+  "guest_source": "run 103 checkpoint-final",
+  "components": {
+    "language": "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "vision": "mmproj-BF16.gguf",
+    "guest": "annex.safetensors",
+    "disk": "disk.bin",
+    "drom": "drom.bin"
+  },
+  "sha256": {
+    "mmproj-BF16.gguf": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e",
+    "Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf": "83f6df72874c45d9340bb44a4de493a20484422035cb1c9b25cbf36d807a9a96",
+    "Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+    "annex.safetensors": "e2c3302264c0c3e0b3034a4a1fe37d15105586e0d9af9c45d491a4d33a75fe08",
+    "drom.bin": "3a45acef99f9dc52841febff9142b4fc2e5e395dac06f1b98106701dbbb84e79",
+    "disk.bin": "927af522f43431767e5273fbfdb651111a8e592aa0f35530ef75ddb721f0e8bf"
+  }
+}

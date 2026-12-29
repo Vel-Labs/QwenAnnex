@@ -1,0 +1,38 @@
+{
+  "recorded": {
+    "ticks": 49,
+    "first_crossing": [
+      43,
+      {
+        "x": 704.0248413085938,
+        "y": 2070.2435150146484,
+        "height": 86.0,
+        "depth": 25.756484985351562,
+        "lateral": -0.02484130859375,
+        "crossed": true
+      }
+    ],
+    "final": {
+      "x": 704.0524139404297,
+      "y": 1997.0953216552734,
+      "height": 98.0,
+      "depth": 98.90467834472656,
+      "lateral": -0.0524139404296875,
+      "crossed": true
+    },
+    "max_clearance": 98.0
+  },
+  "without_use": {
+    "ticks": 49,
+    "first_crossing": null,
+    "final": {
+      "x": 704.0395355224609,
+      "y": 2112.0497436523438,
+      "height": 0.0,
+      "depth": -16.04974365234375,
+      "lateral": -0.0395355224609375,
+      "crossed": false
+    },
+    "max_clearance": 0.0
+  }
+}

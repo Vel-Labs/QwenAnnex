@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "choice-2.png"
+          }
+        },
+        {
+          "type": "text",
+          "text": "You are playing a first-person game. Open the doorway in front of you. USE presses the handle once. WAIT lets a moving door rise. Choose your next key from the current screen."
+        }
+      ]
+    }
+  ],
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 6,
+  "grammar": "root ::= \"USE\" | \"WAIT\"",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

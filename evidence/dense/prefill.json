@@ -1,0 +1,19 @@
+{
+  "status": "verified_full_checkpoint_image_prefill",
+  "model_device": "cpu",
+  "logit_shape": [
+    1,
+    1,
+    248320
+  ],
+  "image_tokens": 80,
+  "input_image_sha256": "4246d0497ceb755da8a037214f04d8cb5c7bf463b0a784559e88c1f95baa13bc",
+  "checkpoint_manifest_sha256": "c1822db7fc71c61e787a4f80e8a02be459476bef569ba1bfa24c08e7b5269f6a",
+  "greedy_token_id": 760,
+  "prefill_seconds": 114.75344916700851,
+  "guest_tokens_across_vision": [
+    "F0(42)",
+    "F0(1)",
+    "BYTE(42)"
+  ]
+}

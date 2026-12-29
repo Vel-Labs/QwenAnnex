@@ -1,0 +1,45 @@
+{
+  "mirror_keys": [
+    "e",
+    ".",
+    "d"
+  ],
+  "compact_keys": [
+    "e",
+    "e",
+    "d"
+  ],
+  "documents": {
+    "cups": {
+      "entries": 8,
+      "correct": 16,
+      "second_looks": 8,
+      "index_seconds": 7.738375333021395
+    },
+    "blank-2023": {
+      "entries": 11,
+      "correct": 16,
+      "second_looks": 9,
+      "index_seconds": 9.311965000000782
+    },
+    "1099": {
+      "entries": 8,
+      "correct": 16,
+      "second_looks": 8,
+      "index_seconds": 6.597502709017135
+    },
+    "bashbug": {
+      "entries": 1,
+      "correct": 16,
+      "second_looks": 8,
+      "index_seconds": 1.6326645830413327
+    },
+    "builtins": {
+      "entries": 17,
+      "correct": 23,
+      "second_looks": 21,
+      "index_seconds": 13.218156332965009
+    }
+  },
+  "empty_correct": 2
+}

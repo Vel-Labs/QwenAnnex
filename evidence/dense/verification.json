@@ -1,0 +1,30 @@
+{
+  "before": {
+    "guest_instructions": 1508873,
+    "disk_reads": 805,
+    "clearance": 0.0,
+    "lcd_sha256": "43e98558a2346f7696128329bd7b765607da7ca75f9863ff2e58bb5b42c72c44",
+    "small_sha256": "c906dc5af6e6d8fc5f306daf1baae55a9da5555a2985bff0cc4ec973161f0135",
+    "console_bytes": 76970
+  },
+  "use": {
+    "guest_instructions": 2106009,
+    "disk_reads": 1189,
+    "clearance": 2.0,
+    "lcd_sha256": "5cbb45dcc67cd63fe81624c29c25228bbdba2dfca9179f779c5a74fc8185e601",
+    "small_sha256": "5e02a67b5d2210a11993e75aae908f559386eb20b8aec9bd4e3cb58a40ffb830",
+    "console_bytes": 76970
+  },
+  "wait": {
+    "guest_instructions": 2144048,
+    "disk_reads": 1201,
+    "clearance": 4.0,
+    "lcd_sha256": "d102923a34e4fcb4c07ea3f7581ce320f1ef87b1b255c1476a7a956d23c5a668",
+    "small_sha256": "22eeceac5a85045232ed46a77289e1b667c562f49594af4cb56282afde7d67c8",
+    "console_bytes": 76970
+  },
+  "wait_control_clearance": [
+    0.0,
+    0.0
+  ]
+}

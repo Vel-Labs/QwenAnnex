@@ -1,0 +1,21 @@
+{
+  "before": {
+    "large_pixel_mismatches": 0,
+    "small_pixel_mismatches": 0,
+    "rgb_mismatches": 0
+  },
+  "use": {
+    "large_pixel_mismatches": 0,
+    "small_pixel_mismatches": 0,
+    "rgb_mismatches": 0,
+    "changed_large": 29945,
+    "changed_small": 301
+  },
+  "wait": {
+    "large_pixel_mismatches": 0,
+    "small_pixel_mismatches": 0,
+    "rgb_mismatches": 0,
+    "changed_large": 30696,
+    "changed_small": 307
+  }
+}

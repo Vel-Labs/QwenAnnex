@@ -1,0 +1,24 @@
+torch 2.11.0
+PASS test_polar_retract_and_stiefel_orthogonality
+PASS test_double_sided_projection_zero_protected_drift_and_growing_nullspace
+PASS test_rotated_recall_only_mode_stays_strictly_inside_recall_band
+PASS test_causal_operators_and_band_surgery_end_to_end
+{'STYLE': 20, 'SEMANTIC': 20, 'REASONING': 20, 'THINKING': 20, 'LEXICAL': 20, 'RECALL': 20}
+{'STYLE': 20, 'SEMANTIC': 20, 'REASONING': 20, 'THINKING': 20, 'LEXICAL': 20, 'RECALL': 20}
+{'STYLE': 8, 'SEMANTIC': 8, 'REASONING': 8, 'THINKING': 8, 'LEXICAL': 8, 'RECALL': 8}
+operator norms in published end-to-end fixture {'STYLE': 0.0, 'SEMANTIC': 0.0, 'RECALL': 0.0}
+last prompt position scale derivative for STYLE -0.48868033289909363
+seed 3 internal stats after growth {'total_dw_norm': 0.290771, 'protected_band_drift': 3e-08, 'protected_key_drift': 0.18372379}
+fp32_accumulator norm 0.2907708 protected 3.434203e-08 old_keys 3.954172e-08
+actual_bf16_delta norm 0.2910928 protected 0.008246843 old_keys 0.004749823
+seed 11 internal stats after growth {'total_dw_norm': 0.289722, 'protected_band_drift': 3e-08, 'protected_key_drift': 0.18094713}
+fp32_accumulator norm 0.2897222 protected 3.230749e-08 old_keys 4.130312e-08
+actual_bf16_delta norm 0.29001 protected 0.008209596 old_keys 0.004758725
+seed 29 internal stats after growth {'total_dw_norm': 0.291224, 'protected_band_drift': 3e-08, 'protected_key_drift': 0.18911537}
+fp32_accumulator norm 0.2912239 protected 3.158531e-08 old_keys 3.993479e-08
+actual_bf16_delta norm 0.2914788 protected 0.008114351 old_keys 0.004724485
+thinking markers {'STYLE': 0, 'SEMANTIC': 0, 'REASONING': 0, 'THINKING': 20, 'LEXICAL': 0, 'RECALL': 0}
+thinking markers {'STYLE': 0, 'SEMANTIC': 0, 'REASONING': 0, 'THINKING': 20, 'LEXICAL': 0, 'RECALL': 0}
+thinking markers {'STYLE': 0, 'SEMANTIC': 0, 'REASONING': 0, 'THINKING': 0, 'LEXICAL': 0, 'RECALL': 0}
+persona_facts_64 [16, 16, 16, 16] case-insensitive prompt substrings in training 2
+facts_64 [16, 16, 16, 16] case-insensitive prompt substrings in training 7

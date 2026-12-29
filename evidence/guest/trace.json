@@ -1,0 +1,141 @@
+{
+  "pid": 42735,
+  "torch": "2.11.0",
+  "guest_sha256": "a4ba3ca12e2b02a5f2622bc52d50f62c8f1261214c8cf87c25ecf0116801da28",
+  "primary": {
+    "source": "_start:\naddi a0, zero, 42\naddi a7, zero, 1\necall\n",
+    "prefill": {
+      "image_sha256": "4246d0497ceb755da8a037214f04d8cb5c7bf463b0a784559e88c1f95baa13bc",
+      "image_tokens": 80,
+      "finite_logits": 248320,
+      "argmax": 248068,
+      "seconds": 33.31376812502276,
+      "logits_sha256": "da319878792b36f20fd05415403e50de127f6e799187bf24fb8d3196438f3fb5",
+      "cache_before": "c25f863c364effa794998903d511533362bbc8a14f983e5e56206a11d63f0e67",
+      "cache_after": "c25f863c364effa794998903d511533362bbc8a14f983e5e56206a11d63f0e67"
+    },
+    "steps": [
+      {
+        "input": "GO",
+        "output": "F0(42)",
+        "seconds": 1.6367381660966203
+      },
+      {
+        "input": "F0(42)",
+        "output": "F0(1)",
+        "seconds": 1.6846971670165658
+      },
+      {
+        "input": "F0(1)",
+        "output": "BYTE(42)",
+        "seconds": 1.520137791056186
+      }
+    ],
+    "layer_calls": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "oracle": [
+      "F0(42)",
+      "F0(1)",
+      "BYTE(42)"
+    ],
+    "oracle_bytes": [
+      42
+    ]
+  },
+  "changed_immediate_control": {
+    "source": "_start:\naddi a0, zero, 43\naddi a7, zero, 1\necall\n",
+    "steps": [
+      {
+        "input": "GO",
+        "output": "F0(43)",
+        "seconds": 1.526478165993467
+      },
+      {
+        "input": "F0(43)",
+        "output": "F0(1)",
+        "seconds": 1.5048049159813672
+      },
+      {
+        "input": "F0(1)",
+        "output": "BYTE(43)",
+        "seconds": 1.4976133330492303
+      }
+    ],
+    "layer_calls": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "oracle": [
+      "F0(43)",
+      "F0(1)",
+      "BYTE(43)"
+    ],
+    "oracle_bytes": [
+      43
+    ]
+  }
+}

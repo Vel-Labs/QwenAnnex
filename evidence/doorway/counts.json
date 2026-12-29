@@ -1,0 +1,28 @@
+{
+  "use": {
+    "keys": "pe",
+    "first_movement": {
+      "tokens": 55083,
+      "instructions": 39244,
+      "pc": "0x47204",
+      "clearance": 2.0,
+      "disk_reads": 22
+    },
+    "frame_tokens": 2759852,
+    "instructions": 2106009,
+    "disk_reads": 1189,
+    "prefix_reads": [],
+    "final_clearance": 2.0,
+    "height_address": "0x5b68"
+  },
+  "wait": {
+    "keys": "p",
+    "first_movement": null,
+    "frame_tokens": 1947764,
+    "instructions": 1536321,
+    "disk_reads": 827,
+    "prefix_reads": [],
+    "final_clearance": 0.0,
+    "height_address": "0x5b68"
+  }
+}
