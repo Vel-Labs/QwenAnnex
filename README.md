@@ -4,7 +4,7 @@
 
 Qwen 3.8’s Annex finished a saved game and handed control back. We carried its navigator into Qwen 4, then trained a second specialist to study what happens when the model disagrees with a learned skill.
 
-[Explore the experiment ↗](https://portfolio.velcrafting.com/gallery#qwenannex/trailer) · [Research log](docs/journey.md) · [Methods](docs/methodology.md) · [Figure data](docs/figures.md) · [Agent review](#for-agents)
+[Explore the experiment ↗](https://portfolio.velcrafting.com/gallery#qwenannex/trailer) · [Research log](docs/journey.md) · [Methods](docs/methodology.md) · [Figure data](docs/figures.md) · [Roadmap](#research-roadmap) · [Agent review](#for-agents)
 
 ![Seed 20. The specialist turned left at tick 501 and reached the exit at 645. Qwen 4 chose forward at the same point. That run first died at 804 and never finished.](docs/figures/01-turn.png)
 
@@ -97,11 +97,31 @@ Daniel Woods’s [High-Mode Spectral Writes](https://github.com/danveloper/high-
 
 ![Proposed test. A standing Tuesday commitment should trigger a conflict on Tuesday, stay quiet on Wednesday, respect a one-week cancellation and apply again the following Tuesday. These are expected answers.](docs/figures/06-synapse.png)
 
-Run each case with a reversible memory edit on and off. Use the difference to teach a controller when the edit helps. On held-out cases, compare the proposed directions with ordinary activations, equally sized random subspaces and a calendar lookup. If the same fixed choice always wins, there is no case for a learned switch on this task.
+The idea is to let the model learn from its own outcomes. Try the same decision with a memory edit switched on and off. Where the answers differ, did the edit help or hurt? The gut would have to predict that **before** the model acts.
 
-The longer-term goal is to let a dense model train its own router from its activations, then package the two together without retraining the base model. Could it learn which weights each token needs? That would require a runtime that actually skips work and a speed test at matched quality. **Learned routing, internal memory edits and faster generation remain open here.**
+The longer-term goal is to train a router from a dense model’s own activations and package them together without retraining the base model. **Learned routing, internal memory edits and faster generation remain open here.**
 
-[Synapse study design](docs/synapse.md) · [How to separate writing from protecting](research/spectral/README.md) · [Full research history](docs/journey.md)
+[Synapse study design](docs/synapse.md) · [How to separate writing from protecting](research/spectral/README.md)
+
+## Research roadmap
+
+A check means we ran the experiment, including tests where the system failed.
+
+**What we tested**
+
+- [x] [Pause and resume](docs/journey.md#an-interruption) — the guest completed its program after Qwen processed an image.
+- [x] [Navigate from a changed save](docs/methodology.md#the-original-qwen-38-run) — the 3.8 navigator finished three starts where replay and frozen views failed.
+- [x] [Reuse and revise a control](docs/journey.md#what-else-survived-a-restart) — remembering B saved one input until the key changed.
+- [x] [Transfer the navigator](docs/methodology.md#the-port) — all 723 keys and frames matched. [Qwen 4 alone](docs/methodology.md#independent-driving) finished 0 of 4 trials.
+- [x] [Change who steers](docs/methodology.md#paired-results) — none of the three selected winners finished with handoffs.
+
+**What we want to find out next**
+
+- [ ] **When does intervention help?** On [unseen starts](docs/methodology.md#what-would-change-our-interpretation), can a learned handoff rescue more runs than it spoils?
+- [ ] **What carries a new fact?** How much of a [trained spectral edit](research/spectral/README.md#1-what-carries-the-memory) still works if we remove its Recall component?
+- [ ] **When should a memory matter?** Can the same directions [predict when to use the edit](docs/synapse.md#the-first-experiment) better than ordinary activations or random directions?
+- [ ] **What should last?** Can the system [honor a temporary exception](docs/synapse.md#two-later-questions) without forgetting the standing rule?
+- [ ] **Can experience save computation?** Can a dense model [learn which work to skip](docs/synapse.md#two-later-questions) and run faster at the same quality?
 
 ## Verify the archive
 
