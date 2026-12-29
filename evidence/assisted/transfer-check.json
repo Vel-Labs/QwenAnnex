@@ -1,0 +1,27 @@
+{
+  "native_keys": [
+    "d",
+    "e",
+    "d",
+    "d",
+    "e",
+    "d"
+  ],
+  "native_turn_median_s": 6.860562583024148,
+  "native_guest_median_ms": 21.933791518677026,
+  "dense_keys_first_six": [
+    "d",
+    "d",
+    "d",
+    "d",
+    "d",
+    "d"
+  ],
+  "transferred_exact_keys_and_frames": 722,
+  "packed_oracle_verified_ticks": 723,
+  "native_oracle_verified_ticks": 6,
+  "handback": "d",
+  "transferred_loop_median_ms": 42.01768746133894,
+  "dense_refresh_median_ms": 50.1384999952279,
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b"
+}

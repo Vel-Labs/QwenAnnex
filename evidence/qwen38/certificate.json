@@ -1,0 +1,40 @@
+{
+  "cold": {
+    "intervals": 84,
+    "guest_steps_to_first_display": 1280441,
+    "boot_disk_reads": 933
+  },
+  "create": {
+    "moves": 7,
+    "human": 7,
+    "stop": null,
+    "last": [
+      "a",
+      "human"
+    ]
+  },
+  "interrupt": {
+    "moves": 4,
+    "human": 1,
+    "stop": null,
+    "last": [
+      "d",
+      "human"
+    ]
+  },
+  "finish": {
+    "moves": 723,
+    "human": 1,
+    "stop": [
+      "done",
+      1
+    ],
+    "last": [
+      "d",
+      "human"
+    ]
+  },
+  "exact": 824,
+  "f": 738,
+  "df": 736
+}

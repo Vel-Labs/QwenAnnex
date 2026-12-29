@@ -2,7 +2,9 @@
 
 [Qwen Annex](../README.md) / Research log
 
-We chose Freedoom because a game lets us ask a harder question than whether a model gave a convincing answer. Did the door move? Did the player get through? Who picked the key?
+[Watch the overview](https://portfolio.velcrafting.com/gallery#qwenannex/trailer) · [QwenAuto](https://portfolio.velcrafting.com/qwenauto) · [QwenMirror](https://portfolio.velcrafting.com/qwenmirror) · [QwenMemoryCard](https://portfolio.velcrafting.com/qwenmemorycard)
+
+We started with a question about continuity. Could a model leave a running program, look at something else, then pick up where it left off? Once that worked, we wanted to hand it a game we had already started and ask it to finish.
 
 ## An interruption
 
@@ -14,7 +16,27 @@ This gave us a place to keep a computation alive across an interruption. It says
 
 [Dense checkpoint record](../evidence/dense/prefill.json) · [Qwen 4 trace and control](../evidence/guest/trace.json) · [Firmware and disk tests](../evidence/guest/verified.json)
 
-## November 30 to December 4 · A door we could measure
+## Finish the level for me
+
+**November 30 · Qwen 3.8 on a 16 GB M1 Pro.** The first QwenAuto route learned from a demonstration starting at our exact personal save. It finished E1M1 in 824 actions. So did blind replay. Adding a single Fire input defeated both. We needed to move the starting point and see whether watching the screen made a difference.
+
+We expanded the navigator’s landmark library using 36 training rollouts, including failures. A movement model read successive screens. Accepted keys updated its estimate of heading and velocity. Nearby visual landmarks helped correct its location. Qwen vision supported route selection and exit recognition. The compiled navigator made the movement decisions. The base language model did not plan 722 moves.
+
+1. **Create a new handoff.** Boot QwenOS and Freedoom. Replay 83 recorded player inputs, then enter Back, Back, Right, Right, Forward, Forward, Left. Save and close the process.
+2. **Reopen and delegate.** The terminal test sent “finish the level for me.” QwenAuto chose 722 actions from the resumed game, recognized the intermission screen and stopped. The manual interface accepted Right on turn 723. In a separate copy, the tester could take back control after just three automatic moves.
+3. **Challenge the result.** The expanded controller finished 3 of 10 starts on this familiar level. On those three starts, neither replaying the demonstration nor freezing the screen finished. The seven-key start was unseen but only 2.47 map units from the nearest training start.
+
+[Original save comparison](../evidence/qwen38/personal-grades.json) · [Release journal](../evidence/qwen38/finish.jsonl#L722-L725) · [Terminal test](../source/qwen38/verified_test.py#L17-L29) · [Ten starts](../evidence/qwen38/grades.json) · [Replay and frozen controls](../evidence/qwen38/ablations.json)
+
+## What else survived a restart?
+
+**QwenMemoryCard.** The same 3.8 package learned that B advanced a document. Reopened on an unfamiliar manual, it needed two inputs for two advances, versus three with a blank card. When the control changed, it discarded B and found C. Both conditions took four inputs. It indexed nine pages and matched all 16 scripted revisits, taking nine extra looks. The binding lived in external saved state. In the Qwen 4 suite, five documents covered 45 pages and 87 correct revisits.
+
+**QwenMirror.** We compared the 320 × 240 guest display with the 32 × 24 observation. The dense experiment used scripted Use and Wait. The later neural guest test let Qwen 4 pick the key and produced a full frame. The playable level ran on a packed CPU backend. The distinction matters when comparing render time and model decisions.
+
+[3.8 checkpoint and document audit](../evidence/qwen38/package-audit.json) · [Qwen 4 module results](../evidence/assisted/module-verification.json) · [Display verification](../evidence/dense/verification.json) · [Neural frame](#one-frame-the-long-way)
+
+## December 4 · A door we could measure
 
 A full neural frame was costly, so the playable setup used a native CPU backend. It let us test decisions quickly. We could also run an independent RISC-V interpreter over the same inputs and compare the resulting machine state.
 
@@ -34,13 +56,17 @@ There was a catch. When we started with that door already open, the first choice
 
 ## The longer route
 
-**December 4–6.** A whole level exposed the limits of the setup. In one trial the model announced it was done on the opening screen. In another it kept moving forward into an obstruction. Both runs failed.
+**December 4–6 · Qwen 4.** The first question was whether the working skill survived the port. It did. The transferred 3.8 navigator regenerated all 722 movement keys and output frames. In the release candidate, Qwen 4 vision recognized intermission and the harness tested manual Right. The two port journals match on all five machine hashes across 723 ticks. The original 3.8 terminal journal lets us compare keys and frames directly.
 
-We then put a transferred navigator in charge of movement. It selected 722 keys from the release save. A Qwen vision check recognized the intermission screen. The harness sent Right through the manual interface to test handback.
+| Restored save | Before Use, tick 721 | Intermission, tick 722 |
+|---|---|---|
+| ![Release start](../evidence/assisted/release-start.png) | ![Exit switch](../evidence/exit-switch/key-720.png) | ![Intermission](../evidence/exit-switch/final.png) |
 
-The earlier navigator run and the later assisted verification run agree on all 723 keys and five hashes per tick covering RAM, machine state, the frame, console and disk. This is an assisted finish. A model choosing to ask for help is a different experiment.
+*Screens from the port. The original 3.8 run and the five-interaction trial shared the same starting view and all 722 output frame hashes.*
 
-[Premature stop](../evidence/native/early-stop.json) · [Forward loop](../evidence/native/forward-loop.json) · [Assisted check](../evidence/assisted/assisted-verification.json) · [Controller code](../source/launcher/assisted.py)
+What happened when we gave Qwen 4 more authority? It chose the decisive exit switch when the navigator brought it there. Given the whole drive, it finished none of four trials. In separate tests it declared success before moving, then repeated Forward 38 times under a revised prompt.
+
+[Transfer comparison](../evidence/assisted/transfer-check.json) · [Switch decision](methodology.md#the-exit-switch) · [Independent driving](methodology.md#independent-driving) · [Release check](../evidence/assisted/assisted-verification.json)
 
 ## Who gets the next turn?
 

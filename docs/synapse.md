@@ -2,7 +2,7 @@
 
 [Qwen Annex](../README.md) / Proposed experiment
 
-A model that always hands control to the navigator could finish our assisted game. It would tell us very little about whether it recognized a stall. We need two situations that look almost identical but call for different decisions.
+Qwen 3.8’s navigator finished the level. On the port, Qwen 4 chose the decisive exit switch when the navigator brought it there. In a separate steering test, taking over a turn spoiled a successful route. The host determined when to ask in both cases. [The experiments](methodology.md) left us with a question. Can a model learn when an intervention will help?
 
 The analogy to complementary learning systems is the difference between picking up an experience quickly and integrating it into a lasting habit more slowly. We want to separate three decisions. What is worth keeping? When should it affect behavior? Can we act on it at lower cost? The first experiment below isolates the second question.
 

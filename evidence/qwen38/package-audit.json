@@ -1,0 +1,68 @@
+{
+  "identity": "92176a5df273ec336bd03ce9fd7fd4011624438da2cf1b2b75f80d503419b4ab",
+  "files_verified": 32,
+  "base_index_entries_preserved": 2276,
+  "indexed_tensors": 2298,
+  "observations": {
+    "key": 1,
+    "source": "cups",
+    "observations": [
+      "view-003",
+      "view-004"
+    ]
+  },
+  "document": {
+    "added": 9,
+    "pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "physical_pages": 9,
+    "scan_stop": true,
+    "correct_revisits": 16,
+    "revisits": 16,
+    "extra_looks": 9,
+    "probes": {
+      "same-blank": {
+        "keys": [
+          0,
+          1,
+          1
+        ],
+        "advances": 2
+      },
+      "same-memory": {
+        "keys": [
+          1,
+          1
+        ],
+        "advances": 2
+      },
+      "changed-blank": {
+        "keys": [
+          0,
+          1,
+          2,
+          2
+        ],
+        "advances": 2
+      },
+      "changed-memory": {
+        "keys": [
+          1,
+          0,
+          2,
+          2
+        ],
+        "advances": 2
+      }
+    }
+  }
+}

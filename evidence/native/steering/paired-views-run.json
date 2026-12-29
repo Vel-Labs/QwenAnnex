@@ -1,0 +1,15 @@
+{
+  "mode": "live-screen",
+  "blocks": {
+    "WALK": "wwwwwwwwwwwwwwwwwwwwwwww",
+    "LEFT": "aaaaaa",
+    "RIGHT": "dddddd",
+    "BACK": "ssssssssssss",
+    "USE": "e............",
+    "WAIT": "............"
+  },
+  "load_s": 10.10284495796077,
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b",
+  "decision_limit": 84,
+  "tick_limit": 1600
+}

@@ -1,0 +1,85 @@
+{
+  "create": {
+    "first": {
+      "event": "start",
+      "mode": "cold-replay",
+      "identity": {
+        "checkpoint": "92176a5df273ec336bd03ce9fd7fd4011624438da2cf1b2b75f80d503419b4ab",
+        "disk": "927af522f43431767e5273fbfdb651111a8e592aa0f35530ef75ddb721f0e8bf",
+        "drom": "3a45acef99f9dc52841febff9142b4fc2e5e395dac06f1b98106701dbbb84e79"
+      },
+      "frame": "9da6033316ad2887e259441267c7e572c8e15bfb5ca1bba7a04a50eb38eb7a41"
+    },
+    "last": {
+      "action": "left",
+      "turn": 7,
+      "authority": "human",
+      "input_frame": "7e2df8c433191e28e8771b1b6d317a7a58534c78cce223f1c1a467dee813739d",
+      "output_frame": "8cbc275c06e64991939108a63f90be851b0697109aa19e7c05d63c1ca4be346b",
+      "seconds": 0.023524124990217388,
+      "disk_reads": 76,
+      "input_to_refresh_s": 0.02548254100838676
+    },
+    "stops": [],
+    "auto": 0,
+    "gs": 0
+  },
+  "interrupt": {
+    "first": {
+      "event": "start",
+      "mode": "resume",
+      "identity": {
+        "checkpoint": "92176a5df273ec336bd03ce9fd7fd4011624438da2cf1b2b75f80d503419b4ab",
+        "disk": "927af522f43431767e5273fbfdb651111a8e592aa0f35530ef75ddb721f0e8bf",
+        "drom": "3a45acef99f9dc52841febff9142b4fc2e5e395dac06f1b98106701dbbb84e79"
+      },
+      "frame": "8cbc275c06e64991939108a63f90be851b0697109aa19e7c05d63c1ca4be346b"
+    },
+    "last": {
+      "action": "right",
+      "turn": 4,
+      "authority": "human",
+      "input_frame": "87d14138c5ce71558724846a1365a7797fe65994a1f9d2a0ed3f4c09a0075252",
+      "output_frame": "fc644fe20192ad4416b3011951c898cf74eca06f2026ad95ee3621ea4b587d9e",
+      "seconds": 0.020090167003218085,
+      "disk_reads": 65,
+      "input_to_refresh_s": 0.02144045801833272
+    },
+    "stops": [],
+    "auto": 3,
+    "gs": 0
+  },
+  "finish": {
+    "first": {
+      "event": "start",
+      "mode": "resume",
+      "identity": {
+        "checkpoint": "92176a5df273ec336bd03ce9fd7fd4011624438da2cf1b2b75f80d503419b4ab",
+        "disk": "927af522f43431767e5273fbfdb651111a8e592aa0f35530ef75ddb721f0e8bf",
+        "drom": "3a45acef99f9dc52841febff9142b4fc2e5e395dac06f1b98106701dbbb84e79"
+      },
+      "frame": "8cbc275c06e64991939108a63f90be851b0697109aa19e7c05d63c1ca4be346b"
+    },
+    "last": {
+      "action": "right",
+      "turn": 723,
+      "authority": "human",
+      "input_frame": "7a64ff5816c510f37dcf036d06bb513f70aaea36f4b26c7d7628bd57a6f2efd6",
+      "output_frame": "7a64ff5816c510f37dcf036d06bb513f70aaea36f4b26c7d7628bd57a6f2efd6",
+      "seconds": 0.0006749170133844018,
+      "disk_reads": 0,
+      "input_to_refresh_s": 0.0016194169875234365
+    },
+    "stops": [
+      {
+        "event": "auto_stop",
+        "turn": 722,
+        "input_frame": "7a64ff5816c510f37dcf036d06bb513f70aaea36f4b26c7d7628bd57a6f2efd6",
+        "action": "done",
+        "skill": "visual-exit"
+      }
+    ],
+    "auto": 722,
+    "gs": 1
+  }
+}

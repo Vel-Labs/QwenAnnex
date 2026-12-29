@@ -1,0 +1,12 @@
+{
+  "source": "test input after automatic stop",
+  "key": "d",
+  "gamestate": 1,
+  "digests": {
+    "ram": "4ed48c0af8a2eb59b33e84e6c7736f192399d0828517f256f3c2b7d067f935c7",
+    "state": "f5ab43657f2e71d18ff7092d2a04ba93767cd7e0b894065b2ab26c66f75b6205",
+    "frame": "7a64ff5816c510f37dcf036d06bb513f70aaea36f4b26c7d7628bd57a6f2efd6",
+    "console": "dbc1b4c900ffe48d575b5da5c638040125f65db0fe3e24494b76ea986457d986",
+    "disk": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

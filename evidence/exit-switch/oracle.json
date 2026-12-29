@@ -1,0 +1,11 @@
+{
+  "matched_ticks": 722,
+  "initial_gamestate": 0,
+  "first_intermission": 722,
+  "final_gamestate": 1,
+  "left_intermission": null,
+  "controller_stop": "Qwen 4 intermission embedding",
+  "passed": true,
+  "omitted_use_tick": 721,
+  "without_last_use_gamestate_at_original_finish": 0
+}

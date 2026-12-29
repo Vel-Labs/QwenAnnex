@@ -1,0 +1,51 @@
+{
+  "tape-exact": {
+    "steps": 824,
+    "first_intermission": 824,
+    "at_return": 1,
+    "high": 357,
+    "reason": "tape ended"
+  },
+  "exact": {
+    "steps": 824,
+    "first_intermission": 824,
+    "at_return": 1,
+    "high": 357,
+    "reason": "done"
+  },
+  "tape-fire": {
+    "steps": 824,
+    "first_intermission": null,
+    "at_return": 0,
+    "high": 244,
+    "reason": "tape ended"
+  },
+  "fire": {
+    "steps": 1000,
+    "first_intermission": null,
+    "at_return": 0,
+    "high": 219,
+    "reason": "budget"
+  },
+  "tape-three": {
+    "steps": 824,
+    "first_intermission": null,
+    "at_return": 0,
+    "high": 38,
+    "reason": "tape ended"
+  },
+  "three": {
+    "steps": 1000,
+    "first_intermission": null,
+    "at_return": 0,
+    "high": 136,
+    "reason": "budget"
+  },
+  "baseline": {
+    "steps": 1000,
+    "first_intermission": null,
+    "at_return": 0,
+    "high": 0,
+    "reason": "budget"
+  }
+}

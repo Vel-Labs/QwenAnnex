@@ -6,6 +6,9 @@ These are snapshots of the research code, grouped by role. Each came from a larg
 
 | What to inspect | Where to start |
 |---|---|
+| How Qwen 3.8 navigated, stopped and handed back | [Compiled policy](qwen38/circuit.py), [runtime](qwen38/compiled_nav.py), [terminal test](qwen38/verified_test.py), [independent replay](qwen38/certify.py) |
+| How the document control was tested | [Document tests](qwen38/compiled_doc.py) |
+| When Qwen 4 chose the exit key | [Interaction selection](steering/takeover.py#L82-L96) |
 | How a compiled guest gets its own state | [Guest decoder and session](guest/checkpoint_model.py), [checkpoint packaging](guest/checkpoint_merge.py) |
 | What switched between vision and guest execution | [Qwen 4 host](guest/trace.py), [native vision bridge](guest/native.cpp) |
 | How the model received a screenshot | [Request and image handling](launcher/controller.py) |
@@ -16,7 +19,7 @@ These are snapshots of the research code, grouped by role. Each came from a larg
 
 ## What the offline check covers
 
-The root verifier checks file digests, compares recorded instruction prefixes and disk outputs, reads actual tool calls and computes the first crossing from player depth. It checks both prepared doors and the already-open control. It compares the earlier and later assisted journals key by key. In the steering study it counts the sampled finishes, checks the outcome summaries and locates the first different key across all three pairs of journals. [Detailed methodology](../docs/methodology.md) For the M5 frame it hashes all 76,800 indexed pixels and samples the small display again, comparing both to the earlier dense experiment.
+The root verifier checks file digests, compares recorded instruction prefixes and disk outputs, reads actual tool calls and computes the first crossing from player depth. It checks both prepared doors and the already-open control. It compares original 3.8 and transferred keys and frames, then checks the two port journals on all five hashes. It checks the 3.8 controls, four solo trials, five interactions and document summaries. In the steering study it counts the sampled finishes, checks the outcome summaries and locates the first different key across all three pairs of journals. For the M5 frame it hashes all 76,800 indexed pixels and samples the small display again, comparing both to the earlier dense experiment.
 
 This checks the consistency of the published evidence. It does not rerun the models or regenerate the instruction streams. SHA256SUMS detects changes relative to this snapshot and does not authenticate the original measurements.
 
@@ -24,6 +27,9 @@ This checks the consistency of the published evidence. It does not rerun the mod
 
 | Archive folder | Original lab runs |
 |---|---|
+| [Qwen 3.8](../evidence/qwen38) | Run 132 personal save grades and run 135 expanded controller, terminal journals, certificate, checkpoint audit, controls and training overlap. Filenames shortened. |
+| [Qwen 4 interactions](../evidence/exit-switch) | Run 005 switches. The prompt filename counts from zero. Key 720 corresponds to tick 721. |
+| [Independent driving](../evidence/native/steering) | Run 007. Configuration and independent interpreter summary for each interface. |
 | [Dense](../evidence/dense) | November 27 series, 033 full checkpoint image prefill and 136 LCD verification |
 | [Guest](../evidence/guest) | December 4 series, 014 neural guest and 015 firmware and disk |
 | [Crossing](../evidence/crossing) | 003 native-brief, near fixture, E1M1 line 442. The model filename replaces an absolute path in the three responses. |

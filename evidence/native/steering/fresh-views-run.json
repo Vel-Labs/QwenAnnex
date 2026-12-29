@@ -1,0 +1,21 @@
+{
+  "mode": "live-screen",
+  "blocks": {
+    "w8": "wwwwwwww",
+    "w24": "wwwwwwwwwwwwwwwwwwwwwwww",
+    "a4": "aaaa",
+    "a12": "aaaaaaaaaaaa",
+    "d4": "dddd",
+    "d12": "dddddddddddd",
+    "s8": "ssssssss",
+    "e": "e",
+    "idle": "............"
+  },
+  "raw": true,
+  "notes": false,
+  "empty_history": true,
+  "load_s": 7.098393209045753,
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b",
+  "decision_limit": 60,
+  "tick_limit": 1600
+}

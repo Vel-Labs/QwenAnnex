@@ -148,6 +148,95 @@ def steering():
     return dict(screened=len(screen), finished=len(wins), selection="specialist winners only", pairs=pairs)
 
 
+def level_history():
+    def rows(name):
+        return [json.loads(line) for line in (E / (name + ".jsonl")).read_text().splitlines()]
+
+    personal = read("qwen38/personal-grades")
+    check(personal["exact"]["first_intermission"] == personal["tape-exact"]["first_intermission"] == 824,
+          "original save control")
+    check(all(personal[name]["first_intermission"] is None for name in ("fire", "three")), "early perturbations")
+    summary, cert = read("qwen38/summary"), read("qwen38/certificate")
+    creation, finish, interrupt = (rows("qwen38/" + x) for x in ("create", "finish", "interrupt"))
+    check(sum(r.get("event") == "opening" for r in creation) == cert["cold"]["intervals"] == 84, "boot and opening")
+    manual = [r["action"] for r in creation if r.get("authority") == "human"]
+    check(manual == ["back", "back", "right", "right", "forward", "forward", "left"], "release inputs")
+    check(creation[-1]["output_frame"] == finish[0]["frame"] == interrupt[0]["frame"], "restored screen")
+    check(finish[0]["mode"] == interrupt[0]["mode"] == "resume", "resume")
+    check([r["authority"] for r in interrupt[1:]] == ["QwenAuto"] * 3 + ["human"], "early takeover")
+    auto, stop, handback = finish[1:-2], finish[-2], finish[-1]
+    check(len(auto) == summary["finish"]["auto"] == 722 and summary["finish"]["gs"] == 1, "dense exit")
+    check(stop["event"] == "auto_stop" and stop["skill"] == "visual-exit" and stop["turn"] == 722, "visual exit")
+    check(handback["authority"] == "human" and handback["action"] == "right" and handback["turn"] == 723,
+          "dense handback")
+    check(auto[-1]["output_frame"] == stop["input_frame"] == handback["input_frame"], "exit frame")
+    progress = read("qwen38/grades")["progress"]
+    wins = {k: v["atlas-expanded"][2] for k, v in progress.items() if v["atlas-expanded"][1] == 1}
+    check(len(progress) == 10 and wins == {"f": 738, "df": 736, "ssddwwa": 722}, "ten-start screen")
+    controls = read("qwen38/ablations")
+    check(set(controls) == set(wins) and all(not controls[k][arm]["intermission"]
+          for k in wins for arm in ("frozen", "tape")), "3.8 visual controls")
+
+    transferred = rows("assisted/transferred")
+    check(len(transferred) == 723, "transferred length")
+    key = {"forward": "w", "right": "d", "left": "a", "use": "e", "wait": "."}
+    frame = finish[0]["frame"]
+    for t, (a, b) in enumerate(zip(auto + [handback], transferred), 1):
+        check(a["turn"] == b["turn"] == t and key[a["action"]] == b["key"], f"transfer key {t}")
+        check(a["input_frame"] == frame and a["output_frame"] == b["after"]["frame"], f"transfer frame {t}")
+        if t <= 722:
+            check(a["authority"] == "QwenAuto" and a["policy"]["skill"] == "compiled-navigation", "3.8 policy")
+        frame = a["output_frame"]
+    check(read("assisted/transfer-check")["transferred_exact_keys_and_frames"] == len(auto), "port receipt")
+
+    card = read("exit-switch/run")["card_sha256"]
+    pilots = {}
+    for name in ("paired-views", "raw-keys", "self-notes", "fresh-views"):
+        path = "native/steering/" + name
+        config, result = read(path + "-run"), read(path)
+        check(config["card_sha256"] == card and config["mode"] == "live-screen", name + " card")
+        check(result["first_intermission"] is None and result["final_gamestate"] == 0, name + " outcome")
+        pilots[name] = result["matched_ticks"]
+    check(sum(pilots.values()) == 6135, "native ticks")
+
+    switches = rows("exit-switch/turns")
+    check(len(switches) == 722 and switches[0]["before"] == finish[0]["frame"], "switch start")
+    check(sum(r["sha256"]["ram"] != t["after"]["ram"] for r, t in zip(switches, transferred)) == 149,
+          "switch state differences")
+    choices = {r["turn"]: r["choice"] for r in switches if r["source"] == "Qwen 4 independent visual key"}
+    check(choices == {574: "WAIT", 620: "USE", 668: "USE", 715: "USE", 721: "USE"}, "model decisions")
+    check(sum(r["source"] == "compiled navigator" for r in switches) == 717, "navigator decisions")
+    check([r["turn"] for r, t in zip(switches, transferred) if r["key"] != t["key"]] == [574], "switch difference")
+    check(all(r["turn"] == i and r["sha256"]["frame"] == transferred[i-1]["after"]["frame"]
+              for i, r in enumerate(switches, 1)), "switch frames")
+    check(read("exit-switch/key-720-response")["choices"][0]["message"]["content"] == "USE"
+          and switches[720]["key"] == "e", "exit decision")
+    oracle = read("exit-switch/oracle")
+    check(oracle["omitted_use_tick"] == 721 and oracle["first_intermission"] == 722 and
+          oracle["without_last_use_gamestate_at_original_finish"] == 0, "exit switch control")
+
+    package = read("qwen38/package-audit")
+    check(package["identity"] == finish[0]["identity"]["checkpoint"], "shared checkpoint")
+    doc = package["document"]
+    check(doc["added"] == 9 and doc["correct_revisits"] == doc["revisits"] == 16, "3.8 documents")
+    probes = doc["probes"]
+    check([len(probes[k]["keys"]) for k in ("same-memory", "same-blank", "changed-memory", "changed-blank")]
+          == [2, 3, 4, 4] and all(v["advances"] == 2 for v in probes.values()), "remapped control")
+    suite = read("assisted/module-verification")["documents"]
+    pages, revisits = sum(v["entries"] for v in suite.values()), sum(v["correct"] for v in suite.values())
+    check(len(suite) == 5 and (pages, revisits) == (45, 87), "4 document suite")
+    print("Qwen 3.8 Original save 824. Expanded controller 3/10 starts. Release exit 722, manual Right 723.")
+    print("Port     All 723 keys and frames match the original. Qwen 4 alone finished 0/4 in run 007.")
+    print("Switch   717 navigator inputs + 5 Qwen 4 choices. Removing USE at 721 prevented the exit at 722.")
+    print("Memory   3.8 indexed 9 pages with 16 correct revisits. Qwen 4 indexed 45 with 87 correct revisits.")
+    return dict(qwen38=dict(original_save=personal["exact"]["steps"], starts=len(progress),
+                            finishes=wins, automatic=len(auto), stop=stop["turn"], handback=handback["turn"]),
+                port=dict(matched_keys_and_frames=len(transferred), native_run_007_ticks=pilots,
+                          native_run_007_finishes=0, switch_pilot_choices=choices,
+                          switch_pilot_exit=oracle["first_intermission"]),
+                documents=dict(qwen38_revisits=doc["correct_revisits"], qwen4_pages=pages, qwen4_revisits=revisits))
+
+
 def assisted():
     events = read("assisted/assisted-key-journal")["events"]
     ticks = [r for r in events if r["action"] == "tick"]
@@ -201,10 +290,11 @@ def verify():
                     if p.is_file() and not p.name.startswith(".")}, "evidence manifest coverage")
     guest()
     crossing()
+    history = level_history()
     assisted()
     results = steering()
     door_frame()
-    return dict(status="passed", scope="archive consistency only", evidence_files=len(paths), steering=results)
+    return dict(status="passed", scope="archive consistency only", evidence_files=len(paths), history=history, steering=results)
 
 
 if __name__ == "__main__":

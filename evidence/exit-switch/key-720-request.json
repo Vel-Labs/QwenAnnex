@@ -1,0 +1,26 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "key-720.png"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Finish this Freedoom level. Inspect the current first-person screen and pick your next key. USE operates a nearby door or switch. FORWARD and BACK move. LEFT and RIGHT turn. WAIT lets a transition finish. FIRE shoots. Return one control."
+        }
+      ]
+    }
+  ],
+  "temperature": 0,
+  "seed": 1,
+  "max_tokens": 7,
+  "grammar": "root ::= \"USE\" | \"FORWARD\" | \"LEFT\" | \"RIGHT\" | \"BACK\" | \"WAIT\" | \"FIRE\"",
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  }
+}

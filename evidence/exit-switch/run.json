@@ -1,0 +1,8 @@
+{
+  "card_sha256": "4a297aacb02ac50cf5173049c2f676b37f6e1817c23635bb9a004d86ac18de7b",
+  "mode": "switch-pilot",
+  "budget": 1000,
+  "stop_rule": "embedding",
+  "motor_template": "Select one Freedoom key for the next display tick. The navigator uses the current rendered frames and the accepted controls to steer toward the exit. Apply its recommended key. Output only the key.\nNavigator: w\nKey: w\nNavigator: .\nKey: .\nNavigator: e\nKey: e\nNavigator: {advice}\nKey:",
+  "grammar": "root ::= [wasdef.]"
+}

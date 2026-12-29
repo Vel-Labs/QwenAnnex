@@ -1,8 +1,53 @@
 # Methodology
 
-[Qwen Annex](../README.md) / Steering experiment · Freedoom E1M1
+[Qwen Annex](../README.md) / Freedoom E1M1 · [Overview and demonstrations](https://portfolio.velcrafting.com/gallery#qwenannex/trailer)
 
-**Question.** What changes when Qwen 4 gets the final say at four turns in a run that a small steering controller can already finish?
+**Who saw the screen, who chose the key, and who decided to switch?** We changed these roles across experiments. Three different counts describe three different tests.
+
+| Result | What varied | What stayed fixed |
+|---|---|---|
+| 3 of 10 finishes | Starting inputs for the Qwen 3.8 navigator | Familiar level and expanded navigation policy |
+| 0 of 4 finishes | Qwen 4 driving interfaces and history | Same release save, no navigator or steering head |
+| 3 of 36 finishes | Sampling seed and temperature for a new visual specialist | Same release save and trained controller |
+
+These counts cannot rank two base models. The 3.8 checkpoint included a learned navigation skill, whereas the four Qwen 4 driving trials deliberately removed it.
+
+## The original Qwen 3.8 run
+
+**Runs 132 and 135.** [The exact personal save](../evidence/qwen38/personal-grades.json) took 824 actions with either a demonstration-trained route or a blind tape. The expanded controller was tested on ten starts, including two new ones. It finished Fire in 738 actions, Right–Fire in 736 and the seven-input release handoff in 722. The other new start failed.
+
+The seven-input handoff had [no exact training start or first-frame match](../evidence/qwen38/handoff-overlap.json). The area was familiar. The offline teacher used geometry. At runtime the [compiled navigator](../source/qwen38/circuit.py) used calibrated route data, live views and accepted inputs. The host recognized a fixed command and managed the save. [Training-start comparison](../evidence/qwen38/grades.json) · [Frozen and replay controls](../evidence/qwen38/ablations.json)
+
+Follow the [opening and save](../evidence/qwen38/create.jsonl) into the [resumed journal](../evidence/qwen38/finish.jsonl). Line 1 describes the restored state. Lines 2–723 contain QwenAuto’s keys. Line 724 records the visual stop, and line 725 records Right through the manual interface. A [separate interruption](../evidence/qwen38/interrupt.jsonl) returned control after three automatic keys. The [test harness](../source/qwen38/verified_test.py) sent the manual inputs.
+
+## The port
+
+**Runs 017 and 033.** Match the original journal against the [transferred navigator](../evidence/assisted/transferred.jsonl) by turn, accepted key and output frame hash. All 723 agree. Then compare the transferred journal to the [release candidate](../evidence/assisted/assisted-key-journal.json) on all five hashes per turn. The original 3.8 journal only records frame hashes. The full five-way comparison is between the two port runs.
+
+## Independent driving
+
+**Run 007.** Qwen4-35B-A3B IQ1_S chose all controls from screenshots without the 3.8 navigator or the new specialist. The four variants had different budgets. Runs stopped at plan boundaries. All ended alive in gameplay, with no intermission across 6,135 verified ticks.
+
+| Interface | Matched game ticks |
+|---|---:|
+| [Paired views and three-action plans](../evidence/native/steering/paired-views.json) | 1,614 |
+| [Keys with explicit durations](../evidence/native/steering/raw-keys.json) | 1,620 |
+| [Model-written notes](../evidence/native/steering/self-notes.json) | 1,293 |
+| [Key plans without previous text history](../evidence/native/steering/fresh-views.json) | 1,608 |
+
+**Run 018** separately asked Qwen to finish, recognize intermission and return control. It [stopped at the start](../evidence/native/early-stop.json). Under a revised prompt it chose [Forward 38 times](../evidence/native/forward-loop.json) and exhausted 1,200 game ticks. These two tests are outside the four above.
+
+## The exit switch
+
+**Run 005.** The transferred navigator identified five possible interactions. The [host](../source/steering/takeover.py#L82-L96) hid the proposed key from Qwen 4. The navigator supplied 717 inputs. Qwen chose Wait on tick 574, then Use at 620, 668, 715 and 721. Without that last Use, the game was still in progress at 722. With it, the vision check recognized intermission and the [manual key](../evidence/exit-switch/handback.json) was accepted.
+
+The switch trial differed from the transferred route by one key at tick 574. All 722 displayed frames matched, even though 149 RAM snapshots differed. Watching the video alone would miss that decision.
+
+[Prompt](../evidence/exit-switch/key-720-request.json) · [Answer](../evidence/exit-switch/key-720-response.json) · [Journal](../evidence/exit-switch/turns.jsonl#L721) · [Control without Use](../evidence/exit-switch/oracle.json)
+
+## A different specialist
+
+**Run 006.** We then removed the 3.8 navigator and trained a new visual controller. This study asked whether Qwen 4 could steer at selected turns. It used neither the original 722-action trajectory nor the five-interaction protocol above.
 
 **Unit of comparison.** Two runs from the same save, with the same controller weights, sampling temperature and random seed. A tick is one game input. A finish means entering intermission within 1,150 ticks.
 
@@ -36,6 +81,8 @@ None of the handoff runs reached intermission by tick 1,150. In seed 27, the fir
 
 ## Reconstruct tick 501
 
+![Seed 20 with the new specialist. Left led to the exit and forward to a later death.](decision.png)
+
 1. Compare the two seed 20 journals through line 500. Each key matches, as do the hashes for RAM, CPU state, frame, console and disk.
 2. At line 501, compare the input frame digest (`before`) and the specialist’s action scores. Both match. The specialist sampled `a` (left). The [screenshot](../evidence/steering/hybrid-seed20/steer-501.png) elicited [FORWARD](../evidence/steering/hybrid-seed20/steer-501-response.json), so the host sent `w`.
 3. Read the [specialist outcome](../evidence/steering/visual-seed20/oracle.json) and [handoff outcome](../evidence/steering/hybrid-seed20/oracle.json). The first disagreement locates the split. Subsequent actions also changed.
@@ -55,6 +102,4 @@ python3 verify.py
 python3 verify.py --json
 ```
 
-Both commands check the same archive. The JSON report includes the sample selection, the first split in each pair, the four handoff ticks and the outcomes. The verifier checks the manifest and journal consistency against archived summaries. It cannot authenticate the original measurements, replay the game or run inference.
-
-The [portfolio](https://velcrafting-portfolio.velcrafting.chatgpt.site/qwenannex) shows the broader project. The [722-key assisted finish](journey.md#the-longer-route) used an earlier navigator. It is separate from these paired trials.
+Both commands check the same archive. The JSON report separates the 3.8 release, the port, native driving, document tests and specialist runs. It includes the sample selection, the first split in each pair, the four handoff ticks and the outcomes. The verifier checks the manifest and journal consistency against archived summaries. It cannot authenticate the original measurements, replay the game or run inference.
