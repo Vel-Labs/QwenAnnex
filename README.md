@@ -1,56 +1,135 @@
 # Qwen Annex
 
-**“Finish the level for me.”** On a 16 GB M1 Pro, our Qwen 3.8 system reopened a saved game, played 722 moves, recognized the finish and gave the controls back.
+**When should a language model take control from a skill that already works?**
 
-[**Watch the overview and explore all four views →**](https://portfolio.velcrafting.com/gallery#qwenannex/trailer) · [Research log](docs/journey.md) · [Methodology](docs/methodology.md) · [Agent review](#for-agents)
+Qwen 3.8’s Annex finished a saved game and handed control back. We carried its navigator into Qwen 4, then trained a second specialist to study what happens when the model disagrees with a learned skill.
 
-## What worked on Qwen 3.8
+[Explore the experiment ↗](https://portfolio.velcrafting.com/gallery#qwenannex/trailer) · [Research log](docs/journey.md) · [Methods](docs/methodology.md) · [Figure data](docs/figures.md) · [Agent review](#for-agents)
 
-The project grew into three experiments. **QwenAuto** navigated from live game frames. **QwenMirror** let us compare the full display with the tiny image the model saw. **QwenMemoryCard** carried state across restarts. In a document viewer, the system reused a learned page control and replaced it when the key changed.
+![Seed 20. The specialist turned left at tick 501 and reached the exit at 645. Qwen 4 chose forward at the same point. That run first died at 804 and never finished.](docs/figures/01-turn.png)
 
-The first route finished in 824 actions, but a recording could do that too. The stronger test came after seven extra manual inputs changed the starting point. Our expanded navigator finished in 722 actions. Replaying the old keys or freezing the view failed. [See the original run and controls](docs/journey.md#finish-the-level-for-me)
+*The screenshot Qwen 4 received and the first 645 accepted keys in each run. The branches shared all five machine-state hashes through tick 500. [Reconstruct the decision](docs/methodology.md#reconstruct-tick-501)*
 
-## What changed on Qwen 4?
+**The handoff mattered.** Qwen 4 operated the exit switch when the original navigator brought it there. In a separate experiment with a new steering specialist, three successful runs failed after we introduced handoffs. In both tests, the host chose when to ask.
 
-We carried the same save and the 3.8 navigation skill into Qwen 4. Then we changed who chose the keys.
+## 1. Keeping a computation alive
 
-| Who had control? | What happened? |
+We started with a question. Could Qwen leave a running program, look at an image and pick up where it left off?
+
+We added a small computer to dense Qwen3.8-27B. Eleven extra neural layers implement its instruction set. The guest has its own state, so the host can pause it while Qwen processes an image.
+
+![The guest emitted 42 after image processing. A changed instruction produced 43. The neural path executes guest tokens and the playable path uses a CPU and screenshots.](docs/figures/02-guest.png)
+
+The program printed 42 on both hosts. On Qwen 4, the guest cache matched before and after the interruption. Changing one instruction made the program print 43. We also checked [firmware execution and disk I/O](evidence/guest/verified.json).
+
+The distinction between the two paths matters. **The playable game ran on a native CPU.** We tested full neural execution separately, down to a single rendered frame. [Guest trace](evidence/guest/trace.json) · [Implementation](source/README.md)
+
+## 2. “Finish the level for me.”
+
+On a 16 GB M1 Pro, the first QwenAuto navigator finished a personal save of Freedoom E1M1 in 824 actions. So did a recording. **One extra Fire input defeated both.**
+
+We expanded the navigator using 36 demonstration rollouts, including failures. During play, the compiled policy used visual landmarks, motion estimates and accepted keys. Qwen vision helped select the route and recognize the exit.
+
+![Of ten starts, three finished with live views. Fire took 738 actions, Right then Fire took 736, and seven new inputs took 722. Replay and a frozen view failed on all three.](docs/figures/02b-navigation.png)
+
+For the release run, we entered seven new inputs, saved and closed the process. QwenAuto resumed, played **722 actions**, recognized the exit and stopped. The test harness sent **Right** through the manual interface on turn **723**. A separate test reclaimed control after just three automatic moves.
+
+The starting frame was new, but the area was familiar. [Training overlap](evidence/qwen38/handoff-overlap.json) · [Ten starts](evidence/qwen38/grades.json) · [Controls](evidence/qwen38/ablations.json) · [Handback](evidence/qwen38/finish.jsonl#L722-L725)
+
+## 3. What could the system see and remember?
+
+[QwenMirror](https://portfolio.velcrafting.com/qwenmirror) lets us compare a human view with the compact observation used by the visual controller. Here is the same doorway at both resolutions.
+
+![The full 320 by 240 doorway frame and the 32 by 24 sample reconstructed from the guest display. One pixel in each ten by ten block is retained.](docs/figures/03-display.png)
+
+*The neural guest produced the full frame on an M5 Max. The compact view is reconstructed from its display buffer. Qwen 4 received the full frame for the next decision.*
+
+In this separate neural run, the first **Use** opened a two-unit gap. **Wait** from the same state left it closed. Completing the frame took about 9 hours 38 minutes of recorded guest time, with a checkpoint recovery after an interrupted attempt. Qwen chose **Use** again and the player stayed put. [Frame and follow-up](docs/journey.md#one-frame-the-long-way)
+
+[QwenMemoryCard](https://portfolio.velcrafting.com/qwenmemorycard) tested what survived a restart. The 3.8 system learned that **B** advanced a document. We reopened it on a different manual and asked for two page advances.
+
+| Document controls | Blank card | Saved card |
+|---|---|---|
+| B still works | 3 inputs | **2 inputs** |
+| C replaces B | 4 inputs | 4 inputs, including a failed B |
+
+The saved binding helped while the rule held. After the rule changed, the system found C but saved no work. Across scripted revisits, the 3.8 system found the right page 16 times out of 16. The Qwen 4 suite recorded 87 correct revisits across 45 pages. Both used external memory. [3.8 audit](evidence/qwen38/package-audit.json) · [Qwen 4 suite](evidence/assisted/module-verification.json) · [Seven kinds of memory and their evidence](docs/memory.md)
+
+## 4. Transferring the skill to Qwen 4
+
+We kept the release save and varied who chose the keys. These conditions answer different questions. They cannot rank the two base models.
+
+| Who chose the actions? | What happened? |
 |---|---|
-| [Transferred 3.8 navigator](docs/methodology.md#the-port) | Reproduced all 722 actions and frames, then accepted manual Right. |
-| [Qwen 4 alone](docs/methodology.md#independent-driving) | Finished **0 of 4** driving trials. In a separate retry it called Forward 38 times. |
-| [Qwen 4 at five interactions](docs/methodology.md#the-exit-switch) | It chose Use at tick 721. Removing that input prevented the finish at 722. |
-| [Qwen 4 overriding a new steering specialist](docs/methodology.md#paired-results) | None of three previously successful runs finished. The first disagreements came at ticks 501, 202 and 49. |
+| [Transferred 3.8 navigator](docs/methodology.md#the-port) | All 722 actions and the manual handback matched the original keys and frames. The two port runs also matched on five state hashes at every turn. |
+| [Qwen 4 alone](docs/methodology.md#independent-driving) | **0 of 4** driving trials finished across 6,135 ticks. A separate retry repeated Forward 38 times. |
+| [Navigator plus five Qwen 4 decisions](docs/methodology.md#the-exit-switch) | The navigator supplied 717 inputs. Qwen chose **Use** at 721. Without that input, the game was still running at 722. |
 
-The host chose when Qwen could intervene. **Could the model learn when to trust a skill and when to take over?**
+![The five-decision trial differed from the navigator on one key and one disk record. All 722 frames matched while RAM and CPU state differed on 149 ticks.](docs/figures/04-transfer.png)
 
-## From control to memory
+At tick 574, Qwen chose **Wait**. The navigator had pressed **Use**. Every displayed frame still matched. Watching the replay alone would have missed the difference.
 
-We call the full model the **head**. The **gut** would learn from the outcomes of the head’s own decisions. Our [proposed Synapse study](docs/synapse.md) starts with a question prompted by [Daniel Woods’s spectral writes](https://github.com/danveloper/high-mode-spectral-writes).
+Even a successful action left room for doubt. In [two prepared door tests](docs/journey.md#the-second-door), Qwen crossed both thresholds, yet it still chose **Use** when the second door was already open.
 
-> Could the same directions that help a model write a memory tell it when to use it?
+## 5. When intervention broke a working route
 
-A model that remembers Alex climbs on Tuesdays should flag a conflict, honor a one-week cancellation, then flag it again next week. If it learns that distinction, can it also learn which computations to skip?
+We replaced the navigator with a new **172,887-parameter steering specialist**. It used 32 frozen channels from Qwen 4’s first visual projection, the last accepted key and recurrent state. It skipped the language decoder. The full model saw a screenshot at each handoff, without the specialist’s history or suggested turn.
 
-[Seven memory questions](docs/memory.md) · [Two tests of spectral writes](research/spectral/README.md) · [Source and evidence](source/README.md)
+We screened 36 seeds on one save. For the three that finished, we repeated the run with the same weights, seed and temperature. This time the host let Qwen 4 steer at four selected turns.
+
+![The first split was at 501, 202 and 49 for seeds 20, 23 and 27. The specialist finished at 645, 693 and 736. No handoff run finished within 1,150 ticks.](docs/figures/05-pairs.png)
+
+**None of the three handoff runs finished.** On seed 20, Qwen agreed three times before the [turn at tick 501](docs/methodology.md#reconstruct-tick-501). The specialist continued from the new scene after the override. The player first died 303 ticks later.
+
+> **What the comparison leaves open**
+>
+> We selected winners, so Qwen had no opportunity to rescue a failed run. To measure whether intervention helps overall, we need unseen starts, successes and failures, comparable history, and a count of both rescues and lost finishes.
+
+[Selection protocol](docs/methodology.md#protocol) · [Paired journals](docs/methodology.md#paired-results) · [All 36 outcomes](evidence/steering/sampling-audit.json)
+
+## 6. Can the model learn when to defer?
+
+We call the full model the **head**. The proposed **gut** is a smaller mechanism trained on the outcomes of the model’s own decisions. It would learn when to rely on a skill, when to intervene and which experiences should change future behavior. The Annex gave us a place to observe those decisions. The host still sets the handoff rules.
+
+Daniel Woods’s [High-Mode Spectral Writes](https://github.com/danveloper/high-mode-spectral-writes) asks where a model can write knowledge while protecting other capabilities. That suggests an experiment we call **Synapse**.
+
+**Can the directions that help write a memory also predict when using it will improve a decision?**
+
+![Proposed test. A standing Tuesday commitment should trigger a conflict on Tuesday, stay quiet on Wednesday, respect a one-week cancellation and apply again the following Tuesday. These are expected answers.](docs/figures/06-synapse.png)
+
+Run each case with a reversible memory edit on and off. Use the difference to teach a controller when the edit helps. On held-out cases, compare the proposed directions with ordinary activations, equally sized random subspaces and a calendar lookup. If the same fixed choice always wins, there is no case for a learned switch on this task.
+
+The longer-term goal is to let a dense model train its own router from its activations, then package the two together without retraining the base model. Could it learn which weights each token needs? That would require a runtime that actually skips work and a speed test at matched quality. **Learned routing, internal memory edits and faster generation remain open here.**
+
+[Synapse study design](docs/synapse.md) · [How to separate writing from protecting](research/spectral/README.md) · [Full research history](docs/journey.md)
+
+## Verify the archive
+
+```sh
+python3 verify.py --json
+```
+
+Python 3.9+ checks **99 evidence files** offline, including the recorded controls and paired journals. It needs no model weights or GPU. It checks consistency within the archive. It cannot rerun inference or independently authenticate the original measurements.
+
+[Figure sources and rebuild instructions](docs/figures.md) · [Source map](source/README.md) · [Evidence manifest](SHA256SUMS) · [Freedoom credits](FREEDOOM-COPYING.adoc)
 
 ## For agents
 
-Run `python3 verify.py --json` with Python 3.9+ from the repository root. It checks archived records offline. No weights or GPU required.
-
 <details>
-<summary><strong>Copy a review prompt</strong></summary>
+<summary><strong>Copy a research review prompt</strong></summary>
 
 ```text
-Read docs/journey.md and docs/methodology.md. Run python3 verify.py --json
-offline. Start with the original Qwen 3.8 save, controls, exit and handback.
-Compare its keys and frames with the port. Separate Qwen 4 driving alone,
-the five switch decisions and the new specialist’s four steering handoffs.
-Who chose when to ask? Who picked each key? Which results used selected starts?
-Check the document memory and rendering claims separately. Then read
-docs/synapse.md and research/spectral/README.md. Give a short evidence table
-with file citations, the strongest alternative explanation, and one test
-that could disprove the proposed connection. Separate results from proposals.
-Report failed checks. Keep files unchanged. No network or model downloads.
+Read docs/journey.md, docs/methodology.md and docs/figures.md. Inspect
+verify.py and run python3 verify.py --json offline. Report any failed checks.
+Trace the 3.8 save, replay controls, exit and manual handback through the port.
+Separate independent driving, five switch choices and four steering handoffs.
+Reconstruct seed 20 at tick 501. Who chose when to ask? What could each see?
+Account for the other seeds, winner selection and unequal information.
+Separate the CPU game, neural frame and external document memory.
+Read docs/synapse.md and research/spectral/README.md. Return an evidence table
+with file citations, the strongest alternative explanation and one test that
+could disprove the proposed link. Distinguish measured outcomes from plans.
+Leave files unchanged. No network or model downloads.
 ```
 
 </details>
